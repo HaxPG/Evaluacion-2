@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Científica DevOps</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            background-color: #1e1e1e;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
+            width: 320px;
+        }
+        .display {
+            width: 100%;
+            height: 60px;
+            background-color: #2d2d2d;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #00ff88;
+            text-align: right;
+            padding: 10px;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { background-color: #444; }
+        .operator { background-color: #00ff88; color: #121212; font-weight: bold; }
+        .operator:hover { background-color: #00cc6a; }
+        .scientific { background-color: #4a4a4a; }
+        .scientific:hover { background-color: #5a5a5a; }
+        .equals { grid-column: span 2; background-color: #00ff88; color: #121212; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" class="display" id="display" disabled>
+        <div class="buttons">
+            <button class="scientific" onclick="appendFunc('Math.sin')">sin</button>
+            <button class="scientific" onclick="appendFunc('Math.cos')">cos</button>
+            <button class="scientific" onclick="appendFunc('Math.tan')">tan</button>
+            <button class="scientific" onclick="clearDisplay()">C</button>
+            
+            <button class="scientific" onclick="appendFunc('Math.sqrt')">√</button>
+            <button class="scientific" onclick="append('**')">x²</button>
+            <button class="scientific" onclick="append('(')">(</button>
+            <button class="scientific" onclick="append(')')">)</button>
+
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="operator" onclick="append('/')">÷</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="operator" onclick="append('*')">×</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="operator" onclick="append('-')">-</button>
+
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button class="equals" onclick="calculate()">=</button>
+            <button class="operator" onclick="append('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        
+        function append(value) { display.value += value; }
+        function appendFunc(func) { display.value += func + '('; }
+        function clearDisplay() { display.value = ''; }
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            } catch (e) {
+                display.value = 'Error';
+                setTimeout(clearDisplay, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
