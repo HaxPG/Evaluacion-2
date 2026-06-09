@@ -17,11 +17,14 @@ jobs:
       with:
         node-version: '18'
         
-    - name: npm install
+    - name: Instalar dependencias
       run: npm install
       
-    - name: eslint
+    - name: Ejecutar ESLint
       run: npm run lint
       
-    - name: pruebas automáticas
+    - name: Pruebas automáticas (Jest)
       run: npm run test
+      
+    - name: Construir imagen Docker
+      run: docker build -t calculadora-cientifica .
